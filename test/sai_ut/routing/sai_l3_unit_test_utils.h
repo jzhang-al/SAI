@@ -35,8 +35,9 @@ extern "C" {
 #include "saistatus.h"
 #include "saiswitch.h"
 #include "saivlan.h"
-#include "sairouter.h"
-#include "sairouterintf.h"
+#include "saifdb.h"
+#include "saivirtualrouter.h"
+#include "sairouterinterface.h"
 #include "saineighbor.h"
 #include "sainexthop.h"
 #include "sainexthopgroup.h"
@@ -191,6 +192,12 @@ class saiL3Test : public ::testing::Test
             return p_sai_switch_api_tbl;
         }
 
+        /* Method for retrieving the switch ID */
+        static inline sai_object_id_t switch_id_get (void)
+        {
+            return switch_id;
+        }
+
         static const unsigned int default_rif_attr_count      = 3;
         static const unsigned int default_nh_attr_count       = 3;
         static const unsigned int default_neighbor_attr_count = 1;
@@ -211,7 +218,8 @@ class saiL3Test : public ::testing::Test
         static sai_next_hop_api_t         *p_sai_nh_api_tbl;
         static sai_next_hop_group_api_t   *p_sai_nh_grp_api_tbl;
         static sai_route_api_t            *p_sai_route_api_tbl;
-        static sai_fdb_api_t              *p_sai_fdb_api_table;
+        static sai_fdb_api_t              *p_sai_fdb_api_tbl;
+        static sai_object_id_t             switch_id;
         static unsigned int                port_count;
         static sai_object_id_t             port_list[SAI_TEST_MAX_PORTS];
 };

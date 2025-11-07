@@ -11,7 +11,7 @@
 GTEST_DIR = ../gtest-1.7.0
 
 # provide location to SAI include files
-SAI_INCLUDE_FLAGS = -I./ -I../../inc
+SAI_INCLUDE_FLAGS = -I./ -I../../inc -I../../experimental
 
 # location for gtest lib target and SAI ut bins
 LDIR = ../lib
@@ -37,7 +37,7 @@ stp_SRCS = ./switching/sai_stp_unit_test.cpp
 # add other linker dependencies too. alternately, dlopen/dlsym
 # in unit-test source. For e.g:
 #PLATFORM_LINK_LDFLAGS = -lsai -L../lib -Wl,-rpath-link,../lib
-PLATFORM_LINK_LDFLAGS =
+PLATFORM_LINK_LDFLAGS = -lsai -L../lib -Wl,-rpath-link,../../lib
 ###########
 
 # binary for all unit-tests
